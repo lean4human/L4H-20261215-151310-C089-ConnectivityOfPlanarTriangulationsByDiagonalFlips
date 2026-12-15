@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "070218c410ecd13509b38e8e8b4f937ac2b8d288e99dbf17a11cd0e958d118ba",
-      "source": {
-        "revision": "b1ee544135379bb29e98e4bc0e1d3269b70ce3d4",
-        "path": "README.md",
-        "sha256": "d328ff52446fe0154a2cd29443b7699126dee48f15e523a8883ceac00f3cc0ef",
-        "authors": [
-          "Charles L. Lawson"
-        ],
-        "locator": "Problem 28, Partial and Related Results, planar connectivity",
-        "prior_credit": "The Open Problems Project recalls the planar theorem of Charles Lawson."
-      },
       "reading": {
         "en": {
           "statement": "Every finite set of at least three points in the plane with no three collinear admits a triangulation. Any two of its triangulations can be joined by a finite sequence of diagonal flips.",
@@ -35,7 +23,43 @@
           "title": "平面三角剖分的对角线翻转连通性",
           "value": "命题明确了使所有剖分连通的局部对角线替换规则。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Three points admit one triangle. A zero length path is allowed. Cocircularity is allowed.",
+        "correspondence": {
+          "conclusion": "There is a full triangulation and any two are related by a finite walk through full triangulations.",
+          "correspondence": "Two disjoint pairs with intersecting segments are the diagonals of a convex quadrilateral under general position. Removing the endpoints of one diagonal in turn leaves the triangles along the other. Replacement preserves the rest.",
+          "definitions": "Affine independence on every triple excludes collinearity. The hull intersection condition forces triangles to meet in common faces.",
+          "hypotheses": "The general position convention of the main problem becomes no three collinear. Every input point must occur.",
+          "reviewer": "site-review-5bUjVqeQAMRnk2oOHPrwCy6igTjg_VWvZJ0q9p_Pux0",
+          "scope": "The algorithmic remark motivates the theorem. It states no particular algorithm or time bound.",
+          "source_statement": "Every finite set of at least three points in the plane with no three collinear admits a triangulation. Any two of its triangulations can be joined by a finite sequence of diagonal flips."
+        },
+        "dependencies": "Mathlib convex hull, affine independence and cardinality. Lawson supplies the cited result. No choice of Delaunay triangulation is needed.",
+        "domains": "Finite planar sets with at least three points and no three collinear. Nodes are sets of maximal triangles.",
+        "evidence": {
+          "audit_sha256": "926428d844b8aae0b8eb5f344adcd768441440a342cbb5e4d6fa8195ff47640e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "427e54567e7007cce3957c6e516472a4a9e9567e3238028403a0ac39f47eec5d"
+        },
+        "nonvacuity": "A square gives two triangulations interchanged in one move. It satisfies the no three collinear condition.",
+        "preparer": "site-publication-b1ee544135379bb29e98e4bc0e1d3269b70ce3d4",
+        "reviewer": "site-review-5bUjVqeQAMRnk2oOHPrwCy6igTjg_VWvZJ0q9p_Pux0",
+        "source_sha256": "d328ff52446fe0154a2cd29443b7699126dee48f15e523a8883ceac00f3cc0ef",
+        "target_digest": "070218c410ecd13509b38e8e8b4f937ac2b8d288e99dbf17a11cd0e958d118ba"
+      },
+      "source": {
+        "authors": [
+          "Charles L. Lawson"
+        ],
+        "locator": "Problem 28, Partial and Related Results, planar connectivity",
+        "path": "README.md",
+        "prior_credit": "The Open Problems Project recalls the planar theorem of Charles Lawson.",
+        "revision": "b1ee544135379bb29e98e4bc0e1d3269b70ce3d4",
+        "sha256": "d328ff52446fe0154a2cd29443b7699126dee48f15e523a8883ceac00f3cc0ef"
+      },
+      "state": "ready",
+      "target_digest": "070218c410ecd13509b38e8e8b4f937ac2b8d288e99dbf17a11cd0e958d118ba"
     }
   }
 }
