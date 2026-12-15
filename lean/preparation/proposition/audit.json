@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three noncollinear points determine one triangle. Four in convex position give the two diagonal choices connected by one swap.",
+      "clause": "plane",
+      "conclusion": "A walk connects the input meshes through full triangulations. Each step replaces the triangles sharing one diagonal with the two sharing the other.",
+      "definitions": "Real pairs are the planar points. The mesh records maximal triangles and the diagonal exchange acts on the two triangulations of a convex quadrilateral.",
+      "dependencies": "Intersecting hulls of two disjoint pairs under the noncollinearity hypothesis characterize crossed diagonals. Convex hull and affine independence supply the planar geometry.",
+      "hypotheses": "No three points are collinear. Every triangle uses input points, the triangles cover the hull and meet on common faces.",
+      "nonvacuity": "An affine basis of the plane gives a legal triangle. A square gives a legal configuration where both of the diagonals can occur.",
+      "quantifiers": "Every finite planar point set with at least three points is considered, as are every pair of full triangulations of the same points.",
+      "scope_and_credit": "The source cites the planar Delaunay argument as a related result distinct from its three-dimensional question. Lawson is credited for the planar flip theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three noncollinear points determine one triangle. Four in convex position give the two diagonal choices connected by one swap.",
+      "clause": "graph",
+      "conclusion": "A walk connects the input meshes through full triangulations. Each step replaces the triangles sharing one diagonal with the two sharing the other.",
+      "definitions": "Real pairs are the planar points. The mesh records maximal triangles and the diagonal exchange acts on the two triangulations of a convex quadrilateral.",
+      "dependencies": "Intersecting hulls of two disjoint pairs under the noncollinearity hypothesis characterize crossed diagonals. Convex hull and affine independence supply the planar geometry.",
+      "hypotheses": "No three points are collinear. Every triangle uses input points, the triangles cover the hull and meet on common faces.",
+      "nonvacuity": "An affine basis of the plane gives a legal triangle. A square gives a legal configuration where both of the diagonals can occur.",
+      "quantifiers": "Every finite planar point set with at least three points is considered, as are every pair of full triangulations of the same points.",
+      "scope_and_credit": "The source cites the planar Delaunay argument as a related result distinct from its three-dimensional question. Lawson is credited for the planar flip theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three noncollinear points determine one triangle. Four in convex position give the two diagonal choices connected by one swap.",
+      "clause": "path",
+      "conclusion": "A walk connects the input meshes through full triangulations. Each step replaces the triangles sharing one diagonal with the two sharing the other.",
+      "definitions": "Real pairs are the planar points. The mesh records maximal triangles and the diagonal exchange acts on the two triangulations of a convex quadrilateral.",
+      "dependencies": "Intersecting hulls of two disjoint pairs under the noncollinearity hypothesis characterize crossed diagonals. Convex hull and affine independence supply the planar geometry.",
+      "hypotheses": "No three points are collinear. Every triangle uses input points, the triangles cover the hull and meet on common faces.",
+      "nonvacuity": "An affine basis of the plane gives a legal triangle. A square gives a legal configuration where both of the diagonals can occur.",
+      "quantifiers": "Every finite planar point set with at least three points is considered, as are every pair of full triangulations of the same points.",
+      "scope_and_credit": "The source cites the planar Delaunay argument as a related result distinct from its three-dimensional question. Lawson is credited for the planar flip theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "427e54567e7007cce3957c6e516472a4a9e9567e3238028403a0ac39f47eec5d",
+  "repository": "lean4human/L4H-20261215-151310-C089-ConnectivityOfPlanarTriangulationsByDiagonalFlips",
+  "reviewer_operation": "site-review-5bUjVqeQAMRnk2oOHPrwCy6igTjg_VWvZJ0q9p_Pux0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The planar row isolates the source's connected flip graph statement. Noncollinearity of each three-subset, the face-to-face cover and the exchange on four convex vertices match the Delaunay flip argument. A connecting path concatenates paths from the two meshes to a common Delaunay triangulation after choosing a consistent lifting to handle ties.",
+  "source_digest": "d328ff52446fe0154a2cd29443b7699126dee48f15e523a8883ceac00f3cc0ef",
+  "target_id": "proposition"
+}
