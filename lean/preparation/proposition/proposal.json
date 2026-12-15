@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In $\\R^2$",
+      "id": "plane",
+      "lean_fragment": "abbrev ToppPoint := Fin 2 → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the flip graph",
+      "id": "graph",
+      "lean_fragment": "∀ T U, toppFullMesh P T → toppFullMesh P U →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is connected",
+      "id": "path",
+      "lean_fragment": "∃ (m : ℕ) (F : ℕ → Set (Set ToppPoint)),\n        F 0 = T ∧ F m = U ∧\n        (∀ i ≤ m, toppFullMesh P (F i)) ∧\n        (∀ i < m, toppDiagonal P (F i) (F (i + 1)) ∨\n          toppDiagonal P (F (i + 1)) (F i))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b1ee544135379bb29e98e4bc0e1d3269b70ce3d4",
+  "reading": {
+    "en": {
+      "contribution": "The claim specifies exactly which local diagonal replacements suffice for global connectivity.",
+      "credit": "The Open Problems Project recalls the planar theorem of Charles Lawson.",
+      "motivation": "A walk between triangulations can keep every sample point in place.",
+      "statement": "Every finite set of at least three points in the plane with no three collinear admits a triangulation. Any two of its triangulations can be joined by a finite sequence of diagonal flips.",
+      "title": "Connecting planar triangulations by diagonal flips"
+    },
+    "zh": {
+      "contribution": "命题明确了使所有剖分连通的局部对角线替换规则。",
+      "credit": "开放问题项目回顾了 Charles Lawson 的平面连通性定理。",
+      "motivation": "在改变三角剖分的过程中，可以一直保持采样点的位置。",
+      "statement": "平面上至少含三个点且任意三点不共线的有限点集都有三角剖分，任意两个剖分可通过有限次对角线翻转互达。",
+      "title": "平面三角剖分的对角线翻转连通性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-151310-C089-ConnectivityOfPlanarTriangulationsByDiagonalFlips",
+  "review_scope": {
+    "boundary_cases": "Three points admit one triangle. A zero length path is allowed. Cocircularity is allowed.",
+    "correspondence": {
+      "conclusion": "There is a full triangulation and any two are related by a finite walk through full triangulations.",
+      "correspondence": "Two disjoint pairs with intersecting segments are the diagonals of a convex quadrilateral under general position. Removing the endpoints of one diagonal in turn leaves the triangles along the other. Replacement preserves the rest.",
+      "definitions": "Affine independence on every triple excludes collinearity. The hull intersection condition forces triangles to meet in common faces.",
+      "hypotheses": "The general position convention of the main problem becomes no three collinear. Every input point must occur.",
+      "reviewer": "site-review-5bUjVqeQAMRnk2oOHPrwCy6igTjg_VWvZJ0q9p_Pux0",
+      "scope": "The algorithmic remark motivates the theorem. It states no particular algorithm or time bound.",
+      "source_statement": "Every finite set of at least three points in the plane with no three collinear admits a triangulation. Any two of its triangulations can be joined by a finite sequence of diagonal flips."
+    },
+    "dependencies": "Mathlib convex hull, affine independence and cardinality. Lawson supplies the cited result. No choice of Delaunay triangulation is needed.",
+    "domains": "Finite planar sets with at least three points and no three collinear. Nodes are sets of maximal triangles.",
+    "nonvacuity": "A square gives two triangulations interchanged in one move. It satisfies the no three collinear condition.",
+    "preparer": "site-publication-b1ee544135379bb29e98e4bc0e1d3269b70ce3d4",
+    "reviewer": "site-review-5bUjVqeQAMRnk2oOHPrwCy6igTjg_VWvZJ0q9p_Pux0",
+    "source_sha256": "d328ff52446fe0154a2cd29443b7699126dee48f15e523a8883ceac00f3cc0ef",
+    "target_digest": "070218c410ecd13509b38e8e8b4f937ac2b8d288e99dbf17a11cd0e958d118ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles L. Lawson"
+    ],
+    "locator": "Problem 28, Partial and Related Results, planar connectivity",
+    "path": "README.md",
+    "prior_credit": "The Open Problems Project recalls the planar theorem of Charles Lawson.",
+    "revision": "b1ee544135379bb29e98e4bc0e1d3269b70ce3d4",
+    "sha256": "d328ff52446fe0154a2cd29443b7699126dee48f15e523a8883ceac00f3cc0ef"
+  },
+  "source_digest": "d328ff52446fe0154a2cd29443b7699126dee48f15e523a8883ceac00f3cc0ef",
+  "sources": {
+    "README.md": {
+      "sha256": "d328ff52446fe0154a2cd29443b7699126dee48f15e523a8883ceac00f3cc0ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Analysis.Convex.Hull\nimport Mathlib.LinearAlgebra.AffineSpace.Independent\nimport Mathlib.Data.Set.Card\n\nabbrev ToppPoint := Fin 2 → ℝ\n\ndef toppGeneralPosition (P : Set ToppPoint) : Prop :=\n  ∀ S : Set ToppPoint, S ⊆ P → S.ncard = 3 →\n    AffineIndependent ℝ (fun p : S => (p : ToppPoint))\n\ndef toppFullMesh (P : Set ToppPoint) (T : Set (Set ToppPoint)) : Prop :=\n  (∀ S ∈ T, S ⊆ P ∧ S.ncard = 3) ∧\n  (∀ p ∈ P, ∃ S ∈ T, p ∈ S) ∧\n  (∀ x ∈ convexHull ℝ P, ∃ S ∈ T, x ∈ convexHull ℝ S) ∧\n  (∀ S ∈ T, ∀ U ∈ T, convexHull ℝ S ∩ convexHull ℝ U = convexHull ℝ (S ∩ U))\n\ndef toppOmissions (P A : Set ToppPoint) : Set (Set ToppPoint) :=\n  {S | ∃ a ∈ A, S = P \\ {a}}\n\ndef toppDiagonal (P : Set ToppPoint) (T U : Set (Set ToppPoint)) : Prop :=\n  ∃ A B : Set ToppPoint,\n    A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧ A.ncard = 2 ∧ B.ncard = 2 ∧\n    (convexHull ℝ A ∩ convexHull ℝ B).Nonempty ∧\n    toppOmissions (A ∪ B) A ⊆ T ∧\n    Disjoint T (toppOmissions (A ∪ B) B) ∧\n    U = (T \\ toppOmissions (A ∪ B) A) ∪ toppOmissions (A ∪ B) B\n\ndef wishpool_target_prop : Prop :=\n  ∀ P : Set ToppPoint, P.Finite → 3 ≤ P.ncard → toppGeneralPosition P →\n    (∃ T, toppFullMesh P T) ∧\n    ∀ T U, toppFullMesh P T → toppFullMesh P U →\n      ∃ (m : ℕ) (F : ℕ → Set (Set ToppPoint)),\n        F 0 = T ∧ F m = U ∧\n        (∀ i ≤ m, toppFullMesh P (F i)) ∧\n        (∀ i < m, toppDiagonal P (F i) (F (i + 1)) ∨\n          toppDiagonal P (F (i + 1)) (F i))\n",
+    "state": "preparing",
+    "target_digest": "070218c410ecd13509b38e8e8b4f937ac2b8d288e99dbf17a11cd0e958d118ba"
+  },
+  "target_id": "proposition"
+}
