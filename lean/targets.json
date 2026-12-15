@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-151310-C089-ConnectivityOfPlanarTriangulationsByDiagonalFlips",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "070218c410ecd13509b38e8e8b4f937ac2b8d288e99dbf17a11cd0e958d118ba",
+      "source": {
+        "revision": "b1ee544135379bb29e98e4bc0e1d3269b70ce3d4",
+        "path": "README.md",
+        "sha256": "d328ff52446fe0154a2cd29443b7699126dee48f15e523a8883ceac00f3cc0ef",
+        "authors": [
+          "Charles L. Lawson"
+        ],
+        "locator": "Problem 28, Partial and Related Results, planar connectivity",
+        "prior_credit": "The Open Problems Project recalls the planar theorem of Charles Lawson."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every finite set of at least three points in the plane with no three collinear admits a triangulation. Any two of its triangulations can be joined by a finite sequence of diagonal flips.",
+          "title": "Connecting planar triangulations by diagonal flips",
+          "value": "The claim specifies exactly which local diagonal replacements suffice for global connectivity."
+        },
+        "zh": {
+          "statement": "平面上至少含三个点且任意三点不共线的有限点集都有三角剖分，任意两个剖分可通过有限次对角线翻转互达。",
+          "title": "平面三角剖分的对角线翻转连通性",
+          "value": "命题明确了使所有剖分连通的局部对角线替换规则。"
+        }
+      }
+    }
+  }
 }
